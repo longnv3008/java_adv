@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean Food đúng class -->
+    <bean id="cuaghe" class="com.qlnv.bean.Food" />
+
+    <!-- Inject qua constructor cho Student -->
+    <!-- student dùng property 'food' với inner-bean (đúng như file mẫu) -->
+    <bean id="student" class="com.qlnv.bean.Student">
+        <property name="food">
+            <!-- Inner-bean KHÔNG cần/không nên đặt id -->
+            <bean id="food" class="com.qlnv.bean.Food"/>
+        </property>
+    </bean>
+
+    <!--        <constructor-arg ref="cuaghe"/>-->
+
+
+    <!-- (Không cần bean 'myseafood'; nếu muốn thêm một Food khác) -->
+    <!--
+    <bean id="myseafood" class="com.qlnv.bean.Food" scope="prototype"/>
+    -->
+</beans>
